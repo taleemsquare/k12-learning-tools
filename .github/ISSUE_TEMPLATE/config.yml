@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/taleemsquare/k12-learning-tools/security/advisories/new
+    about: Report security issues privately, please.
+  - name: Tutoring questions
+    url: https://taleemsquare.com/?utm_source=github&utm_medium=referral&utm_campaign=opensource_education&utm_content=issue_chooser
+    about: Questions about TaleemSquare's tutoring service go to the TaleemSquare website, not this tracker.

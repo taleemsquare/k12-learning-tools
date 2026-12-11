@@ -1,0 +1,22 @@
+# How accuracy is tested
+
+Run everything with `pnpm test` (175 tests across 8 files). CI runs the same suite on every pull request.
+
+| What                 | How                                                                                                                                                                                                        | Where                                                    |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Every math generator | 400 seeds × 3 levels = 1,200 questions per topic; each answer must pass `checkAnswer`, choices must contain the answer and reject a wrong choice, and no text may contain `undefined`, `NaN` or `Infinity` | `packages/math-engine/test/questions.test.ts`            |
+| Arithmetic answers   | Prompts of the form `expression = ?` are re-evaluated by a separate expression parser and compared with the stored answer (more than 5,000 checks)                                                         | same file                                                |
+| Long division        | quotient × divisor + remainder = dividend, and remainder < divisor                                                                                                                                         | same file                                                |
+| Algebra              | Expanded binomials and factored quadratics are compared with the original by evaluating both at ten points; equation solutions are substituted back                                                        | same file                                                |
+| Calculators          | Known values (for example 3/4 + 1/6 = 11/12, 52C5 = 2,598,960, sin 30° = 0.5) and rejection of bad input                                                                                                   | `packages/math-engine/test/rational-calculators.test.ts` |
+| Rational arithmetic  | Lowest terms, sign handling, overflow detection and agreement with floating point on hundreds of random cases                                                                                              | same file                                                |
+| Worksheets           | Determinism, ID round-trip, HTML escaping, and a PDF rendered and parsed back for every topic and level                                                                                                    | `packages/worksheet-generator/test/worksheet.test.ts`    |
+| PDF characters       | Every character of every generated question, answer and step fits the PDF fonts after mapping (π → pi, √ → sqrt)                                                                                           | same file                                                |
+| English              | Every activity at every level in American and British spelling; distinct choices; misspellings never equal the real word                                                                                   | `packages/english-tools/test/english.test.ts`            |
+| Curriculum           | Every map entry has a working practice engine; prerequisites exist, are never taught later and have no cycles                                                                                              | `packages/curriculum/test/curriculum.test.ts`            |
+| Assessment           | Correct answers give "secure", wrong ones "needs practice"; adaptivity; save and resume; parent tools never suggest paid options when a child is on track                                                  | `packages/assessment/test/assessment.test.ts`            |
+| Widgets              | Every widget renders, labels every control, escapes input, and its attribution link is `nofollow` and can be turned off                                                                                    | `packages/widgets/test/widgets.test.ts`                  |
+
+## Reporting an error
+
+If you find a wrong answer, open a [content error](https://github.com/taleemsquare/k12-learning-tools/issues/new?template=content-error.yml) with the question ID. We add a regression test with every fix.

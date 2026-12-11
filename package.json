@@ -1,0 +1,35 @@
+{
+  "name": "k12-learning-tools",
+  "private": true,
+  "description": "Open-source K-12 Math, English and Reading tools from TaleemSquare: worksheet generator, calculators with steps, diagnostic assessments, reading and grammar practice, curriculum map and embeddable widgets.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node scripts/copy-licenses.mjs && pnpm -r --filter \"./packages/*\" run build && node scripts/write-docs-tables.mjs --check",
+    "build:demos": "pnpm --filter demos run build",
+    "dev": "pnpm --filter demos run dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "coverage:curriculum": "node scripts/curriculum-coverage.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "check:package-contents": "node scripts/check-package-contents.mjs",
+    "check:secrets": "node scripts/scan-secrets.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm check:package-contents && pnpm check:secrets",
+    "docs:tables": "node scripts/write-docs-tables.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.12",
+    "happy-dom": "21.0.4",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

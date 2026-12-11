@@ -1,0 +1,19 @@
+name: Request a topic, widget or feature
+description: Suggest a new math topic, reading passage, widget or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: input
+    id: grades
+    attributes:
+      label: Grades and country or curriculum
+      placeholder: Grade 6, US Common Core
+  - type: textarea
+    id: why
+    attributes:
+      label: How would you use it?

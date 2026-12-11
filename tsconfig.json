@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@taleemsquare/math-engine": ["./packages/math-engine/src/index.ts"],
+      "@taleemsquare/worksheet-generator": ["./packages/worksheet-generator/src/index.ts"],
+      "@taleemsquare/curriculum": ["./packages/curriculum/src/index.ts"],
+      "@taleemsquare/english-tools": ["./packages/english-tools/src/index.ts"],
+      "@taleemsquare/assessment": ["./packages/assessment/src/index.ts"],
+      "@taleemsquare/report-generator": ["./packages/report-generator/src/index.ts"],
+      "@taleemsquare/widgets": ["./packages/widgets/src/index.ts"],
+      "@taleemsquare/worksheet-generator/pdf": ["./packages/worksheet-generator/src/render-pdf.ts"],
+      "@taleemsquare/report-generator/pdf": ["./packages/report-generator/src/pdf.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "apps/demos/src/**/*.ts"]
+}

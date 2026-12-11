@@ -1,0 +1,31 @@
+name: Teacher review
+description: Review a passage, word list, topic or curriculum placement as a teacher.
+labels: [teacher-review]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item reviewed
+      placeholder: "passage: how-bees-help-plants, or topic: ratios"
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Grades and country you teach
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Accurate
+        - label: Clear wording
+        - label: Suitable for the stated grade band
+        - label: Culturally neutral and inclusive
+        - label: Curriculum placement fits my country
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes and suggested changes

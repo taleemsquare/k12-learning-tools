@@ -1,0 +1,271 @@
+<!doctype html>
+<!-- kind: software (an open-source developer library with live widgets)
+     deal: palette = the client's own colours (TaleemSquare navy #132a46, blue #2563eb) through start.mjs brand,
+     because the brand already has them and parents and teachers know the site by them; type reddit (Reddit Sans
+     + JetBrains Mono, self-hosted, no font requests to third parties); hero split; nav-mega (simplified to
+     links, the brief has one product); footer-dark; close-type; rhythm dark-band; buttons pill; mark: the
+     client's logo; moment pinned-chapters (#worksheets: the three steps a teacher takes); no effect, no scene:
+     an education page for schools and families, so flat grounds. -->
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open-source K–12 math and reading tools | TaleemSquare</title>
+<meta name="description" content="Free, open-source math worksheet generator, calculators with steps, reading quizzes, skills checks and embeddable widgets for Kindergarten to Grade 12. MIT licence, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open-source K–12 math and reading tools by TaleemSquare">
+<meta property="og:description" content="Worksheet generator, calculators with steps, reading quizzes and embeddable widgets for K–12. MIT licence, no tracking.">
+<meta property="og:image" content="/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/logo-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/brand/logo-192.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/code/fragment.css">
+<link rel="stylesheet" href="/assets/ui/terminal-run/fragment.css">
+<style>
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f5f9; --p-ink: #132a46; --p-muted: #52627a;
+  --p-accent: #2563eb; --p-accent-ink: #ffffff; --p-action: #2563eb; --p-action-ink: #ffffff;
+  --p-inv-bg: #132a46; --p-inv-surface: #213752; --p-inv-ink: #ffffff; --p-inv-muted: #9da8b5;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #132a46; --p-inv-action: #ffffff; --p-inv-action-ink: #132a46;
+  --font-display: "Reddit Sans Variable", "Reddit Sans", system-ui, sans-serif;
+  --font-text: "Reddit Sans Variable", "Reddit Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "k12-learning-tools",
+  "description": "Open-source K-12 math and reading tools: worksheet generator, calculators with steps, reading quizzes, skills checks, curriculum map and embeddable widgets.",
+  "codeRepository": "https://github.com/taleemsquare/k12-learning-tools",
+  "programmingLanguage": "TypeScript",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Organization", "name": "TaleemSquare", "url": "https://taleemsquare.com/" },
+  "educationalLevel": "Kindergarten to Grade 12",
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="brand-logo" src="/brand/logo-64.png" alt="" width="32" height="32">TaleemSquare</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#widgets">Widgets</a></div>
+      <div class="nav__item"><a class="nav__link" href="#worksheets">Worksheets</a></div>
+      <div class="nav__item"><a class="nav__link" href="#packages">Packages</a></div>
+      <div class="nav__item"><a class="nav__link" href="#accuracy">Testing</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/taleemsquare/k12-learning-tools">Get the code</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>73 math topics, MIT licence</p>
+        <h1 id="hero-h">Open-source K–12 math and reading tools</h1>
+        <p class="hero__lead">Worksheets, calculators that show every step, reading quizzes and skills checks for Kindergarten to Grade 12. Embed them or install from npm. No tracking.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://github.com/taleemsquare/k12-learning-tools">Get the code<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#widgets">Try the widgets</a></div>
+      </div>
+      <div class="hero__media hero-live span-6 start-7">
+        <div class="live-frame">
+          <ts-fraction-calculator attribution="off"></ts-fraction-calculator>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="widgets" style="--h: 2; --hm: 2" aria-labelledby="widgets-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="widgets-h">Learning widgets for any website</h2>
+          <p>Seventeen widgets, each one script tag and one element. They work in plain HTML, WordPress, React or an iframe, follow your colours and collect no personal data.</p>
+        </div>
+      </div>
+      <nav class="widget-chips" aria-label="Widgets"><ul id="widget-list"></ul></nav>
+      <section class="playground" aria-label="Widget playground">
+        <div class="playground__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="playground__body">
+          <div class="playground__open">
+            <div class="playground__preview" id="widget-preview"></div>
+            <div class="playground__code">
+              <pre><code id="widget-code"></code></pre>
+              <button type="button" class="btn btn--secondary" id="copy-code">Copy the embed code</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="worksheets" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="worksheets-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="worksheets-h">Printable worksheets with answer keys</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Choose a math topic and a level</h3>
+            <p>73 topics from counting to derivatives, three levels or a mix, and 10 to 60 questions on US Letter or A4.</p>
+            <figure class="mo-pc__visual"><img src="/shots/step-1.png" alt="The worksheet generator with a fractions topic, 20 questions and medium level selected" width="1200" height="900"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Print the worksheet or save a PDF</h3>
+            <p>Every sheet carries an ID such as add-unlike-fractions_m20_9dx2, so the same sheet prints again next week.</p>
+            <figure class="mo-pc__visual"><img src="/shots/step-2.png" alt="A printed fractions worksheet with name and date lines and 20 numbered questions" width="1200" height="900"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Mark the worksheet with worked solutions</h3>
+            <p>The answer key and a step-by-step solution for each question come after the questions.</p>
+            <figure class="mo-pc__visual"><img src="/shots/step-3.png" alt="The worked solutions page, each question followed by its steps and answer" width="1200" height="900"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="packages" aria-labelledby="packages-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="packages-h">Seven packages on npm</h2>
+        <p>Install only what you need. Every package is typed, makes no network calls and runs in Node.js or the browser.</p>
+        <ul class="pkg-list">
+          <li><code>math-engine</code> fractions, 31 calculators, question generator</li>
+          <li><code>worksheet-generator</code> HTML and PDF worksheets</li>
+          <li><code>english-tools</code> passages, phonics, grammar, spelling</li>
+          <li><code>assessment</code> skills checks and parent tools</li>
+          <li><code>curriculum</code> 82 topics across five school systems</li>
+          <li><code>report-generator</code> parent reports</li>
+          <li><code>widgets</code> all seventeen Web Components</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 code-visual">
+        <div class="ui ui-panel ui-code" data-ui="code">
+          <div class="ui-code__tabs">
+            <span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>quiz.ts</span>
+            <span class="ui-spacer"></span>
+            <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>Node or browser</span>
+          </div>
+          <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">import</span> {</span>
+<span class="ui-code__ln" data-n="2">  generateQuestionSet,</span>
+<span class="ui-code__ln" data-n="3">  checkAnswer,</span>
+<span class="ui-code__ln" data-n="4">} <span class="k">from</span> <span class="n">"@taleemsquare/math-engine"</span>;</span>
+<span class="ui-code__ln" data-n="5"></span>
+<span class="ui-code__ln" data-n="6"><span class="k">const</span> quiz = <span class="f">generateQuestionSet</span>({</span>
+<span class="ui-code__ln" data-n="7">  topics: [<span class="n">"add-unlike-fractions"</span>],</span>
+<span class="ui-code__ln" data-n="8">  count: <span class="n">10</span>,</span>
+<span class="ui-code__ln is-mark" data-n="9">  seed: <span class="n">"class-5b"</span>,</span>
+<span class="ui-code__ln" data-n="10">});</span>
+<span class="ui-code__ln" data-n="11" data-note="Equal values such as 22/24 get a hint to simplify."><span class="f">checkAnswer</span>(quiz[<span class="n">0</span>], <span class="n">"11/12"</span>);</span>
+<span class="ui-code__ln" data-n="12"><span class="c">// { correct: true }</span></span></code></pre>
+          <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>The same seed always gives the same questions.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="accuracy" aria-labelledby="accuracy-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="accuracy-h">Accuracy and privacy testing</h2>
+        <p>Every change runs 175 tests. Content that needs a teacher's judgement goes through a review issue before release.</p>
+        <ul class="fact-list">
+          <li><strong>1,200 questions a topic</strong> are generated and checked on every run.</li>
+          <li><strong>Arithmetic answers</strong> are worked again by a separate parser.</li>
+          <li><strong>Fractions</strong> use exact arithmetic, never rounded decimals.</li>
+          <li><strong>No network requests</strong>, no cookies and no analytics in any package.</li>
+          <li><strong>Skills checks</strong> are practice, not a test or a diagnosis.</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 term-visual">
+        <div class="ui ui-panel ui-term" data-ui="terminal-run" data-ui-loop>
+          <div class="ui-term__head">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-term__title">k12-learning-tools</span>
+            <span class="ui-meta">sh</span>
+            <span class="ui-spacer"></span>
+            <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+          </div>
+          <div class="ui-term__screen" data-term-screen>
+            <div class="ui-term__track" data-term-track>
+              <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">taleemsquare/</span>k12</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pnpm test</span></div>
+              <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>4 of 4 groups</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">math-engine</span><span class="ui-term__n">112 tests</span><span class="ui-term__t">2.49s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">worksheets, reports</span><span class="ui-term__n">14 tests</span><span class="ui-term__t">1.77s</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">english, curriculum</span><span class="ui-term__n">23 tests</span><span class="ui-term__t">393ms</span></div>
+              <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">widgets, assessment</span><span class="ui-term__n">26 tests</span><span class="ui-term__t">212ms</span></div>
+              <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+              <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Test files</span><span class="ui-term__val">8 passed</span><span class="ui-term__dim">(8)</span></div>
+              <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Tests</span><span class="ui-term__val">175 passed</span><span class="ui-term__dim">(175)</span></div>
+              <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 5.1s</span></div>
+              <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">taleemsquare/</span>k12</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark" id="contact">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Use the tools on your site</h2><p class="t-lead">Free to use in schools and on your own website. Open an issue to report a wrong answer or ask for a topic.</p></div>
+      <a class="btn btn--primary btn--xl" href="https://github.com/taleemsquare/k12-learning-tools">Get the code<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-5">
+          <a class="nav__logo" href="#top"><img class="brand-logo" src="/brand/logo-64.png" alt="" width="32" height="32">TaleemSquare</a>
+          <p class="footer__lede">Open-source learning tools from TaleemSquare, an online math and English tutoring school.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h4>For developers</h4><ul>
+          <li><a href="https://github.com/taleemsquare/k12-learning-tools">Source code</a></li>
+          <li><a href="https://github.com/taleemsquare/k12-learning-tools/issues">Report a problem</a></li>
+          <li><a href="https://github.com/taleemsquare/k12-learning-tools/blob/main/CONTRIBUTING.md">Contributing guide</a></li>
+        </ul></div>
+        <div class="span-3 footer__col"><h4>For parents</h4><ul>
+          <li><a href="https://taleemsquare.com/math-worksheets?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opensource_education&amp;utm_content=demo_footer">Free math worksheets</a></li>
+          <li><a href="https://taleemsquare.com/math-skill-checks?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opensource_education&amp;utm_content=demo_footer">Free math skill checks</a></li>
+          <li><a href="https://taleemsquare.com/online-math-tutoring?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opensource_education&amp;utm_content=demo_footer">Online math tutoring</a></li>
+          <li><a href="https://taleemsquare.com/online-reading-tutoring?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=opensource_education&amp;utm_content=demo_footer">Online reading tutoring</a></li>
+        </ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 TaleemSquare</span>
+        <span>Code MIT, content CC BY 4.0</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="./src/main.ts"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>

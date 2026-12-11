@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in a package or widget does not work.
+labels: [bug]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package or widget
+      placeholder: "@taleemsquare/widgets <ts-worksheet-generator>"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected and what happened
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser or Node.js version

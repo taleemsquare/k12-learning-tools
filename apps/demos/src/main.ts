@@ -1,0 +1,58 @@
+import "@fontsource-variable/reddit-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "./site.css";
+import { WIDGETS } from "@taleemsquare/widgets";
+
+const CDN =
+  "https://cdn.jsdelivr.net/npm/@taleemsquare/widgets@0.1/dist/cdn/taleemsquare-widgets.js";
+
+/** Default attributes used in the playground and the copied snippet. */
+const EXAMPLES: Record<string, string> = {
+  "ts-math-practice": ' topic="add-unlike-fractions" count="5"',
+  "ts-daily-challenge": ' grade="5"',
+  "ts-reading-quiz": ' passage="how-bees-help-plants"',
+  "ts-english-practice": ' activity="spelling" variant="en-GB"',
+  "ts-readiness-checker": ' grade="4"',
+  "ts-match-game": ' set="fractions"',
+  "ts-multiplication-practice": ' tables="6,7,8"',
+};
+
+const list = document.getElementById("widget-list");
+const preview = document.getElementById("widget-preview");
+const code = document.getElementById("widget-code");
+const copy = document.getElementById("copy-code") as HTMLButtonElement | null;
+
+function snippet(tag: string): string {
+  return `<script type="module" src="${CDN}"></script>\n<${tag}${EXAMPLES[tag] ?? ""}></${tag}>`;
+}
+
+function show(tag: string): void {
+  if (!preview || !code || !list) return;
+  preview.innerHTML = `<${tag}${EXAMPLES[tag] ?? ""}></${tag}>`;
+  code.textContent = snippet(tag);
+  for (const b of list.querySelectorAll("button"))
+    b.setAttribute("aria-pressed", b.dataset.tag === tag ? "true" : "false");
+}
+
+if (list) {
+  list.innerHTML = WIDGETS.map(
+    (w) =>
+      `<li><button type="button" class="btn btn--secondary" data-tag="${w.tag}" title="${w.description}" aria-pressed="false">${w.name}</button></li>`,
+  ).join("");
+  list.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest("button");
+    if (b?.dataset.tag) show(b.dataset.tag);
+  });
+  show(WIDGETS[4].tag);
+}
+
+copy?.addEventListener("click", async () => {
+  if (!code) return;
+  try {
+    await navigator.clipboard.writeText(code.textContent ?? "");
+    copy.textContent = "Copied";
+  } catch {
+    copy.textContent = "Select the code and copy it";
+  }
+  setTimeout(() => (copy.textContent = "Copy the embed code"), 2000);
+});

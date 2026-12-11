@@ -1,0 +1,38 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Never commit secrets or local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+.npmrc
+npm-debug.log*
+pnpm-debug.log*
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+
+# Generated local test output
+playwright-report/
+test-results/
+*.local.*
+
+# Generated per build
+packages/*/LICENSE
+packages/*/LICENSE-CONTENT
+.taste-skill/
+apps/demos/.taste-skill/

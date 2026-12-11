@@ -1,0 +1,34 @@
+name: Wrong answer or unclear question
+description: Report a math or English item that is wrong, unclear or not suitable for its grade.
+labels: [content-error]
+body:
+  - type: input
+    id: question-id
+    attributes:
+      label: Question or worksheet ID
+      description: Shown under the worksheet title, or in the question ID (topic:level:seed).
+      placeholder: add-unlike-fractions:2:12345
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: The question as shown, the answer given, and what you think it should be.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        [
+          Wrong answer,
+          Correct answer marked wrong,
+          Unclear wording,
+          Not suitable for the grade,
+          Spelling or grammar,
+          Other,
+        ]
+    validations:
+      required: true

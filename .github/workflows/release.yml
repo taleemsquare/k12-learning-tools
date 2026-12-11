@@ -1,0 +1,36 @@
+# Publishes the packages to npm when a release tag (v*) is pushed.
+# Uses npm trusted publishing (OIDC), which adds provenance automatically; no npm token is stored in the repository.
+# Each package must first be linked to this repository and workflow on npmjs.com (Settings -> Trusted publishing).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm check:package-contents
+      - run: pnpm check:secrets
+      - name: Publish changed packages
+        run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks

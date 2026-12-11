@@ -1,0 +1,86 @@
+{
+  "name": "@taleemsquare/widgets",
+  "version": "0.1.0",
+  "description": "Embeddable, accessible K-12 learning widgets as Web Components: fraction and percentage calculators, times tables, math and English practice, reading quizzes, worksheet generator, readiness check, study planner and parent tools. No tracking, works offline.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "education",
+    "widgets",
+    "embed",
+    "math",
+    "reading",
+    "worksheets",
+    "homeschooling",
+    "teachers",
+    "k12"
+  ],
+  "license": "MIT",
+  "author": "TaleemSquare (https://taleemsquare.com)",
+  "homepage": "https://github.com/taleemsquare/k12-learning-tools/tree/main/packages/widgets#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taleemsquare/k12-learning-tools.git",
+    "directory": "packages/widgets"
+  },
+  "bugs": {
+    "url": "https://github.com/taleemsquare/k12-learning-tools/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/cdn/*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./calculators": {
+      "types": "./dist/calculators.d.ts",
+      "import": "./dist/calculators.js"
+    },
+    "./practice": {
+      "types": "./dist/practice.d.ts",
+      "import": "./dist/practice.js"
+    },
+    "./multiplication": {
+      "types": "./dist/multiplication.d.ts",
+      "import": "./dist/multiplication.js"
+    },
+    "./tools": {
+      "types": "./dist/tools.d.ts",
+      "import": "./dist/tools.js"
+    },
+    "./games": {
+      "types": "./dist/games.d.ts",
+      "import": "./dist/games.js"
+    },
+    "./cdn": "./dist/cdn/taleemsquare-widgets.js",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build"
+  },
+  "dependencies": {
+    "@taleemsquare/assessment": "workspace:^",
+    "@taleemsquare/curriculum": "workspace:^",
+    "@taleemsquare/english-tools": "workspace:^",
+    "@taleemsquare/math-engine": "workspace:^",
+    "@taleemsquare/report-generator": "workspace:^",
+    "@taleemsquare/worksheet-generator": "workspace:^"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
