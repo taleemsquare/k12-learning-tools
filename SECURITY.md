@@ -24,4 +24,4 @@ Out of scope: third-party sites that embed the widgets, and taleemsquare.com its
 - Every widget escapes text before it reaches the page and accepts only `https:` links where links are configurable.
 - No package makes network requests.
 - Dependencies are kept to a minimum and checked weekly by Dependabot and on every pull request by `pnpm audit`.
-- From v0.1.1, releases are published from GitHub Actions through npm trusted publishing, which adds provenance. The first release (v0.1.0) was published once by a maintainer to create the packages.
+- From v0.1.1, GitHub Actions stages each release on npm through trusted publishing (no stored tokens), and a maintainer approves it with two-factor authentication before it goes live, with provenance. The first release (v0.1.0) was published once by a maintainer, with two-factor authentication, to create the packages.
