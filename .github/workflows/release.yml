@@ -1,6 +1,7 @@
 # Publishes the packages to npm when a release tag (v*) is pushed.
-# Uses npm trusted publishing (OIDC), which adds provenance automatically; no npm token is stored in the repository.
-# Each package must first be linked to this repository and workflow on npmjs.com (Settings -> Trusted publishing).
+# Uses npm trusted publishing (OIDC) with staged publishing: no npm token is stored in the repository, and each new
+# version waits for a maintainer's 2FA approval on npmjs.com before it is published (with provenance).
+# Each package is linked to this repository, release.yml and the "npm" environment on npmjs.com (Settings -> Trusted Publisher).
 name: Release
 
 on:
@@ -32,5 +33,18 @@ jobs:
       - run: pnpm build
       - run: pnpm check:package-contents
       - run: pnpm check:secrets
-      - name: Publish changed packages
-        run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks
+      - run: npm install -g npm@11.21.3
+      - name: Pack packages (workspace versions resolved)
+        run: |
+          mkdir -p .release
+          for dir in packages/*/; do (cd "$dir" && pnpm pack --pack-destination ../../.release); done
+      - name: Stage new versions on npm
+        # Trusted publishing (OIDC) stages each new version; a maintainer then approves it with 2FA on npmjs.com
+        # (Settings -> Staged Packages) before it goes live. Versions already on npm are skipped.
+        run: |
+          for f in .release/*.tgz; do
+            name=$(tar -xOzf "$f" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).name")
+            version=$(tar -xOzf "$f" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then echo "skip $name@$version (already on npm)"; continue; fi
+            npm stage publish "$f" --access public
+          done
