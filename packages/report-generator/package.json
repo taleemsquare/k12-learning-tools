@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/report-generator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Privacy-preserving, parent-friendly learning reports (HTML and PDF) from @taleemsquare/assessment results. Built on the device; nothing is uploaded or stored.",
   "keywords": [
     "report",

@@ -11,6 +11,9 @@
       "@taleemsquare/assessment": ["./packages/assessment/src/index.ts"],
       "@taleemsquare/report-generator": ["./packages/report-generator/src/index.ts"],
       "@taleemsquare/widgets": ["./packages/widgets/src/index.ts"],
+      "@taleemsquare/react": ["./packages/react/src/index.ts"],
+      "@taleemsquare/mcp-server": ["./packages/mcp-server/src/index.ts"],
+      "@taleemsquare/assessment/next-steps": ["./packages/assessment/src/next-steps.ts"],
       "@taleemsquare/worksheet-generator/pdf": ["./packages/worksheet-generator/src/render-pdf.ts"],
       "@taleemsquare/report-generator/pdf": ["./packages/report-generator/src/pdf.ts"]
     }

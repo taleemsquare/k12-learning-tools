@@ -300,7 +300,9 @@ export const wholeNumberTopics: Topic[] = [
       }
       const value = digit * 10 ** place;
       return numeric(
-        `What is the value of the digit ${digit} in ${formatInt(x)}?`,
+        String(x).split(String(digit)).length > 2
+          ? `What is the value of the digit ${digit} in the ${PLACE_NAMES[place]} place of ${formatInt(x)}?`
+          : `What is the value of the digit ${digit} in ${formatInt(x)}?`,
         value,
         [
           step(`The ${digit} is in the ${PLACE_NAMES[place]} place.`),

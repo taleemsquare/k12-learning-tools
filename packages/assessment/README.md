@@ -19,7 +19,7 @@ const result = session.result(); // per-skill bands, strengths, next steps, disc
 localStorage.setItem("check", JSON.stringify(session.toJSON())); // optional: resume later with AssessmentSession.fromJSON
 ```
 
-Blueprints: `gradeDiagnostic(subject, grade, "short" | "standard")`, `algebraReadiness()`, `readingSkillsCheck(grade)`,
+Blueprints: `gradeDiagnostic(subject, grade, "short" | "standard")`, `gradeCheck(subject, grade)` (exactly 10 questions), `algebraReadiness()`, `readingSkillsCheck(grade)`,
 `customBlueprint({...})`.
 
 ## Scoring (published)
@@ -46,6 +46,21 @@ tutoringBudget({ monthlyBudget: 120, pricePerSession: 15 });
 
 The support checker only mentions paid help at the higher levels and always after free options such as the class
 teacher. No prices are built in.
+
+## Next steps for parents (optional)
+
+```ts
+import { buildNextSteps } from "@taleemsquare/assessment"; // or "@taleemsquare/assessment/next-steps"
+
+const section = buildNextSteps(result); // what the gaps mean + free practice links; tutoringLink is null
+const withHelp = buildNextSteps(result, {
+  tutoringHelp: { enabled: true, utmSource: "my_school_site", country: "US" },
+});
+withHelp.tutoringLink; // { label: "Book a free 45-minute assessment with a TaleemSquare teacher", url, rel: "nofollow noopener", ... }
+```
+
+The tutoring link is **off unless `enabled: true`**. It only points to verified taleemsquare.com pages, carries campaign tags
+only, and never includes anything about the child.
 
 ## Licence
 

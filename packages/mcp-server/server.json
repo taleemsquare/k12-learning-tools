@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.taleemsquare/k12-learning-tools",
+  "title": "TaleemSquare K-12 Learning Tools",
+  "description": "K-12 math and English tools: practice, answer checking, step-by-step solutions, worksheets.",
+  "repository": {
+    "url": "https://github.com/taleemsquare/k12-learning-tools",
+    "source": "github",
+    "subfolder": "packages/mcp-server"
+  },
+  "websiteUrl": "https://github.com/taleemsquare/k12-learning-tools/tree/main/packages/mcp-server#readme",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@taleemsquare/mcp-server",
+      "version": "0.2.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TALEEMSQUARE_MCP_OUTPUT_DIR",
+          "description": "Optional. A folder where the make_worksheet tool may save HTML or PDF worksheets. Leave empty to never write files.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

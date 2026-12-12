@@ -23,6 +23,11 @@ const ALLOWED_ATTRS = [
   "size",
   "mode",
   "heading",
+  "country",
+  "tutoring-help",
+  "utm-source",
+  "utm-campaign",
+  "utm-content",
 ];
 const params = new URLSearchParams(location.search);
 const tag = params.get("w") ?? "ts-fraction-calculator";

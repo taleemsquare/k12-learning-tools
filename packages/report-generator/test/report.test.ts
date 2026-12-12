@@ -49,3 +49,47 @@ describe("report", () => {
     expect(bytes.byteLength).toBeGreaterThan(1000);
   });
 });
+
+describe("parent next steps", () => {
+  const taleem = /taleemsquare\.com/;
+  it("is absent by default", async () => {
+    const r = finished();
+    expect(buildReport(r).parentNextSteps).toBeNull();
+    const html = renderReportHtml(r);
+    expect(html).not.toContain("Next steps for parents");
+    expect(html).not.toMatch(taleem);
+  });
+  it("adds labelled free practice links but no tutoring link when only switched on", () => {
+    const html = renderReportHtml(finished(), { parentNextSteps: true });
+    expect(html).toContain("Next steps for parents (optional guide)");
+    expect(html).toContain("taleemsquare.github.io");
+    expect(html).not.toMatch(taleem);
+    expect(html).not.toContain("Book a free 45-minute assessment");
+  });
+  it("adds the nofollow tutoring link with campaign tags only when enabled", () => {
+    const html = renderReportHtml(finished(), {
+      learnerLabel: "Sam Private",
+      parentNextSteps: { tutoringHelp: { enabled: true, utmSource: "my_site" } },
+    });
+    const m = html.match(
+      /<a href="(https:\/\/taleemsquare\.com[^"]+)"[^>]*rel="nofollow noopener"[^>]*>Book a free 45-minute assessment with a TaleemSquare teacher<\/a>/,
+    );
+    expect(m).not.toBeNull();
+    const u = new URL((m?.[1] ?? "").replaceAll("&amp;", "&"));
+    expect(u.pathname).toBe("/free-math-assessment");
+    expect(u.searchParams.get("utm_source")).toBe("my_site");
+    expect(u.search).not.toMatch(/sam|private/i);
+    expect(html).toContain("This link is optional");
+  });
+  it("puts the same section in the PDF and keeps it valid", async () => {
+    const off = await PDFDocument.load(await renderReportPdf(finished()));
+    const on = await PDFDocument.load(
+      await renderReportPdf(finished(), { parentNextSteps: { tutoringHelp: { enabled: true } } }),
+    );
+    expect(on.getPageCount()).toBeGreaterThanOrEqual(off.getPageCount());
+    const model = buildReport(finished(), { parentNextSteps: { tutoringHelp: { enabled: true } } });
+    expect(model.parentNextSteps?.tutoringLink?.url).toMatch(
+      /^https:\/\/taleemsquare\.com\/free-math-assessment\?utm_source=npm/,
+    );
+  });
+});

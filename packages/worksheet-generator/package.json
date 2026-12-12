@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/worksheet-generator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Printable K-12 math worksheets with answer keys and worked solutions, as HTML or PDF. Deterministic worksheet IDs, runs offline in the browser or Node.js.",
   "keywords": [
     "math-worksheets",

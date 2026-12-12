@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/widgets",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Embeddable, accessible K-12 learning widgets as Web Components: fraction and percentage calculators, times tables, math and English practice, reading quizzes, worksheet generator, readiness check, study planner and parent tools. No tracking, works offline.",
   "keywords": [
     "web-components",

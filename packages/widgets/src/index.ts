@@ -27,6 +27,7 @@ export {
   VocabularyPractice,
 } from "./practice.js";
 export {
+  GradeCheck,
   ReadinessChecker,
   StudyPlanner,
   SupportChecker,
@@ -100,6 +101,11 @@ export const WIDGETS = [
     tag: "ts-readiness-checker",
     name: "Grade readiness check",
     description: "Short skills check with a parent-friendly summary.",
+  },
+  {
+    tag: "ts-grade-check",
+    name: "Grade-level check",
+    description: "10-question grade-level skills check with a parent report.",
   },
   {
     tag: "ts-study-planner",

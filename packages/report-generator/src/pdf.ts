@@ -121,6 +121,21 @@ export async function renderReportPdf(
   y -= 6;
   text("Next steps", { size: 13, font: bold, gap: 6 });
   for (const n of m.nextSteps) text(`- ${n}`, { size: 10.5, indent: 6 });
+  if (m.parentNextSteps) {
+    const p = m.parentNextSteps;
+    y -= 8;
+    text(`${p.heading} (optional guide)`, { size: 13, font: bold, gap: 6 });
+    for (const t of p.meaning) text(t, { size: 10.5, gap: 6 });
+    if (p.practice.length) {
+      text(p.practiceHeading, { size: 11, font: bold, gap: 4 });
+      for (const x of p.practice) text(`- ${x.label}: ${x.url}`, { size: 9.5, indent: 6, gap: 2 });
+    }
+    if (p.tutoringLink) {
+      y -= 4;
+      text(`${p.tutoringLink.label}: ${p.tutoringLink.url}`, { size: 10, font: bold, gap: 2 });
+      text(p.tutoringLink.disclosure, { size: 9, color: GREY });
+    }
+  }
   if (m.resources.length) {
     y -= 8;
     text(m.resourcesHeading, { size: 13, font: bold, gap: 6 });

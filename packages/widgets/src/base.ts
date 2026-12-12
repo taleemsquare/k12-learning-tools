@@ -7,6 +7,13 @@
  * this browser's localStorage), and it has a button to clear it.
  */
 
+import type {
+  Country,
+  NextStepsSection,
+  TutoringHelpOptions,
+  TutoringLink,
+} from "@taleemsquare/assessment";
+
 const ESC: Record<string, string> = {
   "&": "&amp;",
   "<": "&lt;",
@@ -50,6 +57,8 @@ export function attributionUrl(widget: string): string {
   return u.toString();
 }
 
+const COUNTRIES: readonly Country[] = ["US", "UK", "CA", "AU", "AE"];
+
 const BASE_CSS = `
 :host { --ts-accent: #2563eb; --ts-accent-ink: #ffffff; --ts-ink: #132a46; --ts-muted: #52627a; --ts-surface: #ffffff; --ts-soft: #f1f5f9; --ts-line: #d8e0ea; --ts-good: #15803d; --ts-bad: #b91c1c; --ts-radius: 12px; --ts-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   display: block; font-family: var(--ts-font); color: var(--ts-ink); max-width: 100%; }
@@ -85,6 +94,9 @@ button[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
 table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { border-bottom: 1px solid var(--ts-line); padding: 6px 8px; text-align: left; }
 .attribution { margin-top: 14px; font-size: .78rem; color: var(--ts-muted); text-align: right; }
 .attribution a { color: inherit; }
+.tutoring { margin-top: 16px; padding: 14px 16px; border: 1px dashed var(--ts-line); border-radius: 10px; }
+.tutoring a { color: var(--ts-accent); font-weight: 600; } .tutoring p { margin: 6px 0 0; }
+.practice { margin: 8px 0 0; padding-left: 1.2em; } .practice li { margin: 4px 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 `;
@@ -93,7 +105,16 @@ export abstract class TsElement extends HTMLElement {
   /** Short ID used in the attribution link, e.g. "fraction-calculator". */
   static widgetName = "widget";
   static get observedAttributes(): string[] {
-    return ["accent", "theme", "attribution"];
+    return [
+      "accent",
+      "theme",
+      "attribution",
+      "tutoring-help",
+      "utm-source",
+      "utm-campaign",
+      "utm-content",
+      "country",
+    ];
   }
   protected readonly root: ShadowRoot;
   private connected = false;
@@ -134,6 +155,35 @@ export abstract class TsElement extends HTMLElement {
     if (this.getAttribute("attribution") === "off") return raw("");
     const name = (this.constructor as typeof TsElement).widgetName;
     return html`<p class="attribution">Free learning tools by <a href="${attributionUrl(name)}" target="_blank" rel="nofollow noopener">TaleemSquare</a></p>`;
+  }
+
+  /**
+   * Options for the optional tutoring link. OFF unless the embedder sets tutoring-help="on".
+   * utm-source, utm-campaign and utm-content only change the campaign tags.
+   */
+  protected tutoringOptions(): TutoringHelpOptions {
+    const name = (this.constructor as typeof TsElement).widgetName.replace(/-/g, "_");
+    const country = (this.getAttribute("country") ?? "US").toUpperCase() as Country;
+    return {
+      enabled: this.getAttribute("tutoring-help") === "on",
+      utmSource: this.getAttribute("utm-source") ?? "widget",
+      utmMedium: "referral",
+      utmCampaign: this.getAttribute("utm-campaign") ?? "opensource_widgets",
+      utmContent: this.getAttribute("utm-content") ?? `${name}_results`,
+      country: COUNTRIES.includes(country) ? country : "US",
+    };
+  }
+
+  /** The labelled, nofollow tutoring link block, or nothing when tutoring help is off. */
+  protected tutoringBlock(link: TutoringLink | null): Raw {
+    if (!link) return raw("");
+    return html`<div class="tutoring"><a class="tutoring-link" href="${link.url}" target="_blank" rel="${link.rel}">${link.label}</a><p class="sub">${link.disclosure}</p></div>`;
+  }
+
+  /** "Free practice to try" list for a next-steps section (empty when there are no gaps). */
+  protected practiceBlock(section: NextStepsSection): Raw {
+    if (!section.practice.length) return raw("");
+    return html`<h3 style="font-size:1rem;margin:14px 0 4px">${section.practiceHeading}</h3><ul class="practice">${section.practice.map((p) => html`<li><a href="${p.url}" target="_blank" rel="noopener">${p.label}</a></li>`)}</ul>`;
   }
 
   protected paint(body: Raw, css = ""): void {

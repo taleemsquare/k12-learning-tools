@@ -1,7 +1,8 @@
 # Publishes the packages to npm when a release tag (v*) is pushed.
-# Uses npm trusted publishing (OIDC) with staged publishing: no npm token is stored in the repository, and each new
-# version waits for a maintainer's 2FA approval on npmjs.com before it is published (with provenance).
-# Each package is linked to this repository, release.yml and the "npm" environment on npmjs.com (Settings -> Trusted Publisher).
+# Uses npm trusted publishing (OIDC), which adds provenance automatically; no npm token is stored in the repository.
+# Each package must first be linked to this repository and workflow on npmjs.com (Settings -> Trusted publishing).
+# That includes @taleemsquare/mcp-server and @taleemsquare/react. After the npm publish, the mcp-registry job
+# lists @taleemsquare/mcp-server in the official MCP Registry using GitHub OIDC (no token stored).
 name: Release
 
 on:
@@ -33,18 +34,48 @@ jobs:
       - run: pnpm build
       - run: pnpm check:package-contents
       - run: pnpm check:secrets
-      - run: npm install -g npm@11.21.3
-      - name: Pack packages (workspace versions resolved)
+      - name: Publish changed packages
+        run: pnpm -r --filter "./packages/*" publish --access public --no-git-checks
+
+  # Lists @taleemsquare/mcp-server in the official MCP Registry (https://registry.modelcontextprotocol.io).
+  # The registry checks that the npm package carries the same "mcpName" as server.json, so this runs after npm publish.
+  mcp-registry:
+    runs-on: ubuntu-latest
+    needs: publish
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set the version in server.json from the tag
+        working-directory: packages/mcp-server
         run: |
-          mkdir -p .release
-          for dir in packages/*/; do (cd "$dir" && pnpm pack --pack-destination ../../.release); done
-      - name: Stage new versions on npm
-        # Trusted publishing (OIDC) stages each new version; a maintainer then approves it with 2FA on npmjs.com
-        # (Settings -> Staged Packages) before it goes live. Versions already on npm are skipped.
+          VERSION="${GITHUB_REF_NAME#v}"
+          jq --arg v "$VERSION" '.version = $v | .packages[0].version = $v' server.json > server.tmp
+          mv server.tmp server.json
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
         run: |
-          for f in .release/*.tgz; do
-            name=$(tar -xOzf "$f" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).name")
-            version=$(tar -xOzf "$f" package/package.json | node -p "JSON.parse(require('fs').readFileSync(0)).version")
-            if npm view "$name@$version" version >/dev/null 2>&1; then echo "skip $name@$version (already on npm)"; continue; fi
-            npm stage publish "$f" --access public
-          done
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Sign in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json
+        working-directory: packages/mcp-server
+        run: ../../mcp-publisher publish

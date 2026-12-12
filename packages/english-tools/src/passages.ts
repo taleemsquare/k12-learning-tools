@@ -29,7 +29,7 @@ export interface Passage {
   questions: PassageQuestion[];
 }
 
-export const PASSAGES: readonly Passage[] = [
+const RAW_PASSAGES: readonly Passage[] = [
   {
     id: "pip-and-the-red-ball",
     title: "Pip and the Red Ball",
@@ -687,6 +687,25 @@ export const PASSAGES: readonly Passage[] = [
     ],
   },
 ];
+
+/**
+ * The correct choice is spread evenly over A to D (it was B for most questions in 0.1.0, which made
+ * guessing easy). Choices keep their relative order and are rotated so the answer lands on a
+ * deterministic position: (passage index * 4 + question index) mod 4.
+ */
+function balanceChoices(q: PassageQuestion, target: 0 | 1 | 2 | 3): PassageQuestion {
+  const shift = (target - q.answer + 4) % 4;
+  if (shift === 0) return q;
+  const choices = q.choices.map(
+    (_, i) => q.choices[(i - shift + 4) % 4],
+  ) as PassageQuestion["choices"];
+  return { ...q, choices, answer: target };
+}
+
+export const PASSAGES: readonly Passage[] = RAW_PASSAGES.map((p, pi) => ({
+  ...p,
+  questions: p.questions.map((q, qi) => balanceChoices(q, ((pi * 4 + qi) % 4) as 0 | 1 | 2 | 3)),
+}));
 
 export function getPassage(id: string): Passage {
   const p = PASSAGES.find((x) => x.id === id);

@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/math-engine",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Exact fractions, step-by-step math calculators and a deterministic K-12 question generator with answer checking. Zero dependencies, runs offline.",
   "keywords": [
     "math",

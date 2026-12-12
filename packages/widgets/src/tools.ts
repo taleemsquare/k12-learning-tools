@@ -1,11 +1,14 @@
 import {
   AssessmentSession,
+  buildNextSteps,
+  gradeCheck,
   gradeDiagnostic,
   SUPPORT_FORMATS,
   SUPPORT_QUESTIONS,
   supportChecker,
   tutoringBudget,
   tutoringCost,
+  tutoringLinkFor,
 } from "@taleemsquare/assessment";
 import {
   createLearningPlan,
@@ -102,7 +105,7 @@ export class ReadinessChecker extends TsElement {
   static override get observedAttributes(): string[] {
     return [...TsElement.observedAttributes, "grade", "subject"];
   }
-  private session: AssessmentSession | null = null;
+  protected session: AssessmentSession | null = null;
 
   protected render(): void {
     const subject = this.attr("subject", "math") === "english" ? "english" : "math";
@@ -127,7 +130,7 @@ export class ReadinessChecker extends TsElement {
     });
   }
 
-  private step(): void {
+  protected step(): void {
     const s = this.session;
     if (!s) return;
     const q = s.current();
@@ -164,10 +167,12 @@ export class ReadinessChecker extends TsElement {
     });
   }
 
-  private result(): void {
+  protected result(): void {
     const s = this.session;
     if (!s) return;
     const r = s.result();
+    const help = this.tutoringOptions();
+    const next = buildNextSteps(r, { tutoringHelp: help });
     const label: Record<string, string> = {
       secure: "Secure",
       developing: "Developing",
@@ -178,15 +183,41 @@ export class ReadinessChecker extends TsElement {
       <p role="status"><strong>${r.totalCorrect} of ${r.totalAttempted}</strong> correct.</p>
       <table><thead><tr><th scope="col">Skill</th><th scope="col">Result</th></tr></thead><tbody>${r.skills.map((k) => html`<tr><td>${k.label}</td><td>${label[k.band]}</td></tr>`)}</tbody></table>
       <h2 style="margin-top:16px">Next steps</h2><ul>${r.nextSteps.map((n) => html`<li>${n}</li>`)}</ul>
+      ${this.practiceBlock(next)}${this.tutoringBlock(next.tutoringLink)}
       <p class="sub">${r.disclaimer}</p>
       <div class="actions"><button type="button" class="report">Download parent report</button><button type="button" class="ghost again">Start again</button></div>${this.footer()}</section>`);
     (this.$(".report") as HTMLButtonElement).addEventListener("click", () =>
-      download("skills-check-report.html", renderReportHtml(r), "text/html"),
+      download(
+        "skills-check-report.html",
+        renderReportHtml(r, { parentNextSteps: { tutoringHelp: help } }),
+        "text/html",
+      ),
     );
     (this.$(".again") as HTMLButtonElement).addEventListener("click", () => this.render());
     this.dispatchEvent(
       new CustomEvent("ts-complete", { detail: { result: r }, bubbles: true, composed: true }),
     );
+  }
+}
+
+/**
+ * <ts-grade-check grade="5" subject="math" country="US"> A 10-question grade-level skills check
+ * with a parent report. `grade` is the US grade (K = 0); UK Year = grade + 1. Runs locally, asks for no
+ * name or email. Add tutoring-help="on" to show the optional, labelled link to book a free assessment.
+ */
+export class GradeCheck extends ReadinessChecker {
+  static override widgetName = "grade-check";
+  protected override render(): void {
+    const subject = this.attr("subject", "math") === "english" ? "english" : "math";
+    const grade = this.intAttr("grade", 5, 0, 12);
+    const name = grade === 0 ? "Kindergarten" : `Grade ${grade}`;
+    this.paint(html`<section class="card" aria-labelledby="gc-t"><h2 id="gc-t">${name} ${subject === "math" ? "math" : "English"} grade check</h2>
+      <p class="sub">10 questions on skills usually taught around ${name}, with a parent report at the end. Not a test or a diagnosis. Nothing is saved or sent.</p>
+      <div class="actions"><button type="button" class="start">Start the grade check</button></div>${this.footer()}</section>`);
+    (this.$(".start") as HTMLButtonElement).addEventListener("click", () => {
+      this.session = new AssessmentSession(gradeCheck(subject, grade), Date.now());
+      this.step();
+    });
   }
 }
 
@@ -288,9 +319,16 @@ export class SupportChecker extends TsElement {
         return;
       }
       const r = supportChecker(answers, subject);
+      const link = tutoringLinkFor(
+        {
+          subject: subject === "english" ? "english" : "math",
+          grade: this.intAttr("grade", 4, 0, 12),
+        },
+        this.tutoringOptions(),
+      );
       out.innerHTML = html`<div class="result"><p class="big">${r.headline}</p><p>${r.summary}</p>
         <ul>${r.options.map((o) => html`<li><strong>${o.title}</strong> (${o.cost === "free" ? "free" : "cost varies"}): ${o.description}</li>`)}</ul>
-        <p class="sub">${r.note}</p></div>`.value;
+        <p class="sub">${r.note}</p>${this.tutoringBlock(link)}</div>`.value;
     });
   }
 }
@@ -346,6 +384,7 @@ export class TutoringCost extends TsElement {
 export function defineTools(): void {
   define("ts-worksheet-generator", WorksheetGenerator);
   define("ts-readiness-checker", ReadinessChecker);
+  define("ts-grade-check", GradeCheck);
   define("ts-study-planner", StudyPlanner);
   define("ts-support-checker", SupportChecker);
   define("ts-tutoring-cost", TutoringCost);

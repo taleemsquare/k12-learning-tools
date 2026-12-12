@@ -35,9 +35,14 @@ Every calculator returns `{ result, value, steps }` and throws `CalculatorInputE
 
 ## @taleemsquare/assessment
 
-`gradeDiagnostic(subject, grade, length)`, `algebraReadiness()`, `readingSkillsCheck(grade)`, `customBlueprint(...)`,
+`gradeDiagnostic(subject, grade, length)`, `gradeCheck(subject, grade)` (10 questions), `algebraReadiness()`, `readingSkillsCheck(grade)`, `customBlueprint(...)`,
 `AssessmentSession` (`current`, `answer`, `skip`, `result`, `toJSON`, `fromJSON`), `SCORING`, `DISCLAIMER`,
 `supportChecker`, `SUPPORT_QUESTIONS`, `tutoringCost`, `tutoringBudget`, `SUPPORT_FORMATS`, `PARENT_CHECKLIST`.
+
+Next steps for parents (also at `@taleemsquare/assessment/next-steps`): `buildNextSteps(result, { tutoringHelp, maxPractice })`
+returns `{ heading, meaning, practice, tutoringLink }`. `tutoringLink` is `null` unless `tutoringHelp.enabled === true`.
+Helpers: `tutoringLinkFor`, `leadUrl(path, tags)` (throws for an unverified path), `tutoringPath(concern, grade, country)`,
+`bookingPath(subject)`, `isVerifiedPath`, `VERIFIED_PATHS`.
 
 ## @taleemsquare/curriculum
 
@@ -48,8 +53,26 @@ Every calculator returns `{ result, value, steps }` and throws `CalculatorInputE
 ## @taleemsquare/report-generator
 
 `buildReport(result, options)`, `renderReportHtml(result, options)`, `renderReportPdf(result, options)` (also at `/pdf`).
+Options include `parentNextSteps: true | { tutoringHelp: { enabled, utmSource, ... } }` to add the optional
+"Next steps for parents" section; `buildReport` returns it as `parentNextSteps` (or `null`).
 
 ## @taleemsquare/widgets
 
 Importing the package registers all elements (`defineAll`). Classes are exported for subclassing; `WIDGETS` lists tags,
 names and descriptions. See [embedding.md](embedding.md).
+
+## @taleemsquare/react
+
+One component per widget: `FractionCalculator`, `PercentageCalculator`, `MultiplicationTable`, `MultiplicationPractice`, `MathPractice`,
+`AlgebraPractice`, `DailyChallenge`, `ReadingQuiz`, `GrammarQuiz`, `VocabularyPractice`, `EnglishPractice`, `WorksheetGenerator`,
+`ReadinessChecker`, `GradeCheck`, `StudyPlanner`, `MatchGame`, `SupportChecker`, `TutoringCost`. All forward a `ref`, accept
+`accent`, `theme`, `attribution`, `className`, `style` and `children`, and are safe for server rendering. Quizzes and checks take
+`onComplete(event)`; the checks also take `tutoringHelp` (default off). `COMPONENTS` maps each tag to its component and
+`registerWidgets()` loads and registers the elements in the browser. Props and events: [packages/react](../packages/react/README.md).
+
+## @taleemsquare/mcp-server
+
+`createServer(options)` returns an MCP `McpServer` with the ten tools registered; `startStdio(options)` and `startHttp(options)` start
+the two transports. Options: `outputDir` (where `make_worksheet` may save files) and `tutoringHelp: false` (leave out
+`tutoring_help`). `TOOL_NAMES`, `CALCULATOR_NAMES`, `buildTutoringHelp` and `VERSION` are also exported. Tools, inputs and privacy:
+[mcp.md](mcp.md).

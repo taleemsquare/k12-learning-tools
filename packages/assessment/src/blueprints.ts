@@ -87,6 +87,48 @@ export function gradeDiagnostic(
   };
 }
 
+/**
+ * A 10-question grade-level skills check (used by <ts-grade-check>): five skills with two
+ * questions each, or, for English in Grades K to 8, one reading passage (4 questions) plus
+ * three skills with two questions each.
+ */
+export function gradeCheck(subject: "math" | "english", grade: number): Blueprint {
+  if (!Number.isInteger(grade) || grade < 0 || grade > 12)
+    throw new BlueprintError("grade must be 0 (K) to 12");
+  const passage = subject === "english" && grade <= 8 ? passagesForGrade(grade)[0] : undefined;
+  const wanted = passage ? 3 : 5;
+  const distance = (t: { usGrades: readonly [number, number] }) =>
+    grade < t.usGrades[0]
+      ? t.usGrades[0] - grade
+      : grade > t.usGrades[1]
+        ? grade - t.usGrades[1]
+        : 0;
+  // Topics that start this grade first, then the rest of this grade, then the nearest other grades
+  // (newest foundations first), so every grade from K to 12 gets a full check.
+  const pool = TOPIC_MAP.filter((t) => t.subject === subject).sort(
+    (a, b) =>
+      distance(a) - distance(b) ||
+      Number(b.usGrades[0] === grade) - Number(a.usGrades[0] === grade) ||
+      b.usGrades[0] - a.usGrades[0],
+  );
+  const picked = pool.slice(0, wanted).map((t) => skill(t.id));
+  if (picked.length < wanted)
+    throw new BlueprintError(`Not enough ${subject} skills for ${gradeName(grade)}`);
+  const skills: SkillSpec[] = passage
+    ? [{ id: passage.id, label: `Reading: ${passage.title}`, source: "passage" }, ...picked]
+    : picked;
+  return {
+    id: `${subject}-grade-${grade}-check10`,
+    title: `${gradeName(grade)} ${subject === "math" ? "Math" : "English and Reading"} grade check`,
+    subject,
+    description: `Ten questions on skills usually taught around ${gradeName(grade)}, with foundations from the year before.`,
+    skills,
+    itemsPerSkill: 2,
+    adaptive: true,
+    grade,
+  };
+}
+
 /** Readiness check for Algebra I (typically taken in Grade 8 or 9). */
 export function algebraReadiness(): Blueprint {
   const ids = [

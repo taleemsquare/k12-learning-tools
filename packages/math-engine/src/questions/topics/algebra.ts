@@ -410,7 +410,10 @@ export const algebraTopics: Topic[] = [
           count,
           ["0", "1", "2"],
           [
-            step("Use the discriminant b² − 4ac.", `${n(b)}² − 4 × 1 × ${n(c)} = ${n(disc)}`),
+            step(
+              "Use the discriminant b² − 4ac.",
+              `${b < 0 ? `(${n(b)})` : n(b)}² − 4 × 1 × ${c < 0 ? `(${n(c)})` : n(c)} = ${n(disc)}`,
+            ),
             step(
               disc > 0
                 ? "Positive discriminant: two real solutions."

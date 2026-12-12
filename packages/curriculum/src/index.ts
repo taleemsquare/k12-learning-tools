@@ -9,7 +9,7 @@
  * Original mapping, licensed CC BY 4.0 (data) and MIT (code). It is a guide,
  * not an official curriculum document.
  */
-export const DATASET_VERSION = "0.1.0";
+export const DATASET_VERSION = "0.2.0";
 
 export {
   createLearningPlan,

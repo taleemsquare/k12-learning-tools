@@ -4,7 +4,7 @@ import { execSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 
 const allowed =
-  /^(package\.json|README\.md|LICENSE|LICENSE-CONTENT|dist\/.+\.(js|d\.ts)|data\/curriculum\.json)$/;
+  /^(package\.json|README\.md|LICENSE|LICENSE-CONTENT|server\.json|dist\/.+\.(js|d\.ts)|data\/curriculum\.json)$/;
 let bad = 0;
 for (const name of readdirSync("packages")) {
   const out = execSync("npm pack --dry-run --json --ignore-scripts", {

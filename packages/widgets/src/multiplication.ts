@@ -92,7 +92,7 @@ export class MultiplicationPractice extends TsElement {
   private pos = 0;
   private score = 0;
 
-  private tables(): number[] {
+  private tableList(): number[] {
     const list = this.attr("tables", "2,3,4,5,6,7,8,9,10,11,12")
       .split(",")
       .map((s) => Number.parseInt(s, 10))
@@ -101,7 +101,7 @@ export class MultiplicationPractice extends TsElement {
   }
 
   protected render(): void {
-    const tables = this.tables();
+    const tables = this.tableList();
     const progress = loadProgress();
     this.paint(
       html`<section class="card" aria-labelledby="mp-t"><h2 id="mp-t">Times tables practice</h2>

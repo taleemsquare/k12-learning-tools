@@ -6,7 +6,13 @@
  * uploaded, stored or tracked, and no name is needed (the default label is
  * "Your child").
  */
-import type { AssessmentResult, Band } from "@taleemsquare/assessment";
+import {
+  type AssessmentResult,
+  type Band,
+  buildNextSteps,
+  type NextStepsOptions,
+  type NextStepsSection,
+} from "@taleemsquare/assessment";
 
 export interface ReportResource {
   title: string;
@@ -27,6 +33,12 @@ export interface ReportOptions {
   /** Small footer line, e.g. "Prepared with free tools from …". */
   footerText?: string;
   paper?: "letter" | "a4";
+  /**
+   * Adds the optional, clearly labelled "Next steps for parents" section: what the gaps mean,
+   * free practice links and, only if `tutoringHelp.enabled` is true, one tutoring link.
+   * Pass `true` for the free-practice version with no tutoring link. Default: no section.
+   */
+  parentNextSteps?: boolean | NextStepsOptions;
 }
 
 export const BAND_LABEL: Record<Band, string> = {
@@ -82,6 +94,8 @@ export interface ReportModel {
   strengths: string[];
   needsPractice: string[];
   nextSteps: string[];
+  /** Null unless `parentNextSteps` was set. */
+  parentNextSteps: NextStepsSection | null;
   resources: ReportResource[];
   resourcesHeading: string;
   howScored: string[];
@@ -118,6 +132,9 @@ export function buildReport(result: AssessmentResult, options: ReportOptions = {
     strengths: result.strengths,
     needsPractice: result.needsPractice,
     nextSteps: result.nextSteps,
+    parentNextSteps: options.parentNextSteps
+      ? buildNextSteps(result, options.parentNextSteps === true ? {} : options.parentNextSteps)
+      : null,
     resources: safeResources(options.resources),
     resourcesHeading: options.resourcesHeading ?? "Helpful resources for parents",
     howScored: [
@@ -152,6 +169,23 @@ export function renderReportHtml(result: AssessmentResult, options: ReportOption
         )
         .join("")}</ul></section>`
     : "";
+  const p = m.parentNextSteps;
+  const parentSection = p
+    ? `<section class="parent"><h2>${esc(p.heading)} (optional guide)</h2>${p.meaning.map((t) => `<p>${esc(t)}</p>`).join("")}${
+        p.practice.length
+          ? `<h3>${esc(p.practiceHeading)}</h3><ul>${p.practice
+              .map(
+                (x) =>
+                  `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a> (${x.band === "needs-practice" ? "needs practice" : "developing"})</li>`,
+              )
+              .join("")}</ul>`
+          : ""
+      }${
+        p.tutoringLink
+          ? `<p class="tutoring"><a href="${esc(p.tutoringLink.url)}" target="_blank" rel="${p.tutoringLink.rel}">${esc(p.tutoringLink.label)}</a><br><span class="small">${esc(p.tutoringLink.disclosure)}</span></p>`
+          : ""
+      }</section>`
+    : "";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -170,7 +204,8 @@ export function renderReportHtml(result: AssessmentResult, options: ReportOption
   th { background: #f8fafc; } .num { white-space: nowrap; }
   .band { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--c); white-space: nowrap; }
   .small { font-size: 12px; color: #475569; } footer { margin-top: 28px; font-size: 12px; color: #64748b; }
-  a { color: #1d4ed8; }
+  a { color: #1d4ed8; } h3 { font-size: 14px; margin: 14px 0 6px; }
+  .parent { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 4px 16px 12px; margin-top: 20px; }
 </style>
 </head>
 <body>
@@ -181,6 +216,7 @@ export function renderReportHtml(result: AssessmentResult, options: ReportOption
 <table><thead><tr><th scope="col">Skill</th><th scope="col">Correct</th><th scope="col">Result</th><th scope="col">What to do next</th></tr></thead><tbody>${rows}</tbody></table></section>
 <section><h2>Strengths</h2>${list(m.strengths)}</section>
 <section><h2>Next steps</h2>${list(m.nextSteps)}</section>
+${parentSection}
 ${resources}
 <section><h2>How this was scored</h2><ul class="small">${m.howScored.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
 <p class="small"><strong>Please note:</strong> ${esc(m.disclaimer)}</p></section>

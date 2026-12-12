@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/assessment",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Transparent, local K-12 Math and Reading skills checks with adaptive difficulty and published scoring, plus balanced parent decision tools (support checker, tutoring cost and budget calculators).",
   "keywords": [
     "assessment",
@@ -31,6 +31,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./next-steps": {
+      "types": "./dist/next-steps.d.ts",
+      "import": "./dist/next-steps.js"
     },
     "./package.json": "./package.json"
   },

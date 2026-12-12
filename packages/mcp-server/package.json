@@ -1,0 +1,69 @@
+{
+  "name": "@taleemsquare/mcp-server",
+  "version": "0.2.0",
+  "mcpName": "io.github.taleemsquare/k12-learning-tools",
+  "description": "Model Context Protocol server with K-12 math and English tools for AI assistants: practice questions, answer checking, step-by-step solutions, worksheets, reading passages, grade checks and curriculum lookup. Runs locally, no tracking.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "claude",
+    "cursor",
+    "education",
+    "math",
+    "reading",
+    "worksheets",
+    "homeschooling",
+    "teachers",
+    "k12"
+  ],
+  "license": "MIT",
+  "author": "TaleemSquare (https://taleemsquare.com)",
+  "homepage": "https://github.com/taleemsquare/k12-learning-tools/tree/main/packages/mcp-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taleemsquare/k12-learning-tools.git",
+    "directory": "packages/mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/taleemsquare/k12-learning-tools/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "taleemsquare-mcp-server": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@taleemsquare/assessment": "workspace:^",
+    "@taleemsquare/curriculum": "workspace:^",
+    "@taleemsquare/english-tools": "workspace:^",
+    "@taleemsquare/math-engine": "workspace:^",
+    "@taleemsquare/worksheet-generator": "workspace:^",
+    "zod": "4.6.7"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

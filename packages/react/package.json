@@ -1,0 +1,68 @@
+{
+  "name": "@taleemsquare/react",
+  "version": "0.2.0",
+  "description": "Typed React components for the TaleemSquare K-12 learning widgets: fraction calculator, math practice, reading quiz, grade check, worksheet generator and more. Safe for server rendering, no tracking.",
+  "keywords": [
+    "react",
+    "react-components",
+    "widgets",
+    "web-components",
+    "education",
+    "math",
+    "reading",
+    "worksheets",
+    "homeschooling",
+    "teachers",
+    "k12",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "TaleemSquare (https://taleemsquare.com)",
+  "homepage": "https://github.com/taleemsquare/k12-learning-tools/tree/main/packages/react#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taleemsquare/k12-learning-tools.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/taleemsquare/k12-learning-tools/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@taleemsquare/assessment": "workspace:^",
+    "@taleemsquare/widgets": "workspace:^"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

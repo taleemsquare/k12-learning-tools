@@ -20,6 +20,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#packages">Packages</a> ·
   <a href="#widgets">Widgets</a> ·
+  <a href="docs/mcp.md">MCP server</a> ·
   <a href="docs/methodology.md">Methodology</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -36,7 +37,8 @@ websites and your own products.
 - **12 original reading passages** with comprehension questions, plus phonics, grammar, vocabulary and spelling in American or British English.
 - **Skills checks** with adaptive difficulty and published scoring rules, and **parent reports** built on the device.
 - **A curriculum map** of 82 topics with prerequisites, Common Core codes and grade equivalents for the US, England, Canada, Australia and the IB.
-- **17 widgets** as standard Web Components for any website.
+- **18 widgets** as standard Web Components for any website, with [React components](packages/react) for all of them.
+- **An [MCP server](docs/mcp.md)** that lets Claude, Cursor, VS Code, ChatGPT and other AI assistants set practice, check answers and explain every step.
 - **No tracking.** No package makes network requests, sets cookies or sends analytics.
 
 ## Who it is for
@@ -47,6 +49,8 @@ websites and your own products.
 | A school or blog editor | The [widgets](#widgets): one script tag and one element                                                            |
 | A homeschool family     | The study planner and skills check widgets                                                                         |
 | A developer             | The [npm packages](#packages) and the [API docs](docs/api.md)                                                      |
+| A React developer       | [`@taleemsquare/react`](packages/react): one typed component per widget                                            |
+| Using an AI assistant   | The [MCP server](docs/mcp.md): `npx -y @taleemsquare/mcp-server`                                                   |
 | A curriculum specialist | [`@taleemsquare/curriculum`](packages/curriculum) and its [JSON dataset](packages/curriculum/data/curriculum.json) |
 
 ## Quick start
@@ -54,7 +58,7 @@ websites and your own products.
 ### Add a widget to any web page
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@taleemsquare/widgets@0.1/dist/cdn/taleemsquare-widgets.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@taleemsquare/widgets@0.2/dist/cdn/taleemsquare-widgets.js"></script>
 
 <ts-fraction-calculator></ts-fraction-calculator>
 <ts-math-practice topic="add-unlike-fractions" count="10"></ts-math-practice>
@@ -89,6 +93,34 @@ const sheet = createWorksheet({ topics: ["long-division"], count: 20, difficulty
 const pdf = await renderWorksheetPdf(sheet, { paper: "a4", includeSolutions: true });
 ```
 
+### Use the tools in an AI assistant
+
+Add the MCP server to Claude Desktop, Cursor, VS Code, Windsurf or any MCP client:
+
+```json
+{
+  "mcpServers": {
+    "taleemsquare": { "command": "npx", "args": ["-y", "@taleemsquare/mcp-server"] }
+  }
+}
+```
+
+Then ask: "Make 8 practice questions on adding fractions and check my answers." Setup for each client and the tool list:
+[docs/mcp.md](docs/mcp.md).
+
+### Use the widgets in React
+
+```bash
+npm install @taleemsquare/react react
+```
+
+```tsx
+import { FractionCalculator, GradeCheck } from "@taleemsquare/react";
+
+<FractionCalculator accent="#2563eb" />;
+<GradeCheck grade={5} subject="math" tutoringHelp={false} />;
+```
+
 ## Packages
 
 | Package                                                             | What it does                                                                                                               |
@@ -99,7 +131,9 @@ const pdf = await renderWorksheetPdf(sheet, { paper: "a4", includeSolutions: tru
 | [`@taleemsquare/assessment`](packages/assessment)                   | Adaptive skills checks with transparent scoring, and balanced parent decision tools.                                       |
 | [`@taleemsquare/curriculum`](packages/curriculum)                   | Topic map with prerequisites, grade equivalence and a homeschool plan generator (CSV and calendar export).                 |
 | [`@taleemsquare/report-generator`](packages/report-generator)       | Parent-friendly reports as HTML or PDF, built on the device.                                                               |
-| [`@taleemsquare/widgets`](packages/widgets)                         | All 17 widgets as Web Components, plus a self-contained CDN bundle.                                                        |
+| [`@taleemsquare/widgets`](packages/widgets)                         | All 18 widgets as Web Components, plus a self-contained CDN bundle.                                                        |
+| [`@taleemsquare/react`](packages/react)                             | Typed React components for all 18 widgets. Safe for server rendering; React 18 or later.                                     |
+| [`@taleemsquare/mcp-server`](packages/mcp-server)                   | Model Context Protocol server: practice, answer checking, step-by-step solutions, worksheets and grade checks for AI assistants. |
 
 ## Widgets
 
@@ -118,6 +152,7 @@ const pdf = await renderWorksheetPdf(sheet, { paper: "a4", includeSolutions: tru
 | `<ts-english-practice>`        | Phonics, spelling, grammar or vocabulary (`activity="..."`)              |
 | `<ts-worksheet-generator>`     | Print worksheets or download PDFs                                        |
 | `<ts-readiness-checker>`       | Short skills check with a parent report                                  |
+| `<ts-grade-check>`             | 10-question grade-level check (`grade`, `subject`, `country`) with a parent report |
 | `<ts-study-planner>`           | Week-by-week learning plan with CSV and calendar export                  |
 | `<ts-match-game>`              | Match fractions, times-table facts, synonyms or opposites                |
 | `<ts-support-checker>`         | "Does my child need extra support?" with balanced, free-first guidance   |
@@ -125,6 +160,15 @@ const pdf = await renderWorksheetPdf(sheet, { paper: "a4", includeSolutions: tru
 
 Every widget accepts `accent="#2563eb"`, `theme="dark"` and `attribution="off"`. The optional attribution is a small,
 `nofollow` brand link and can be turned off.
+
+### Optional next steps and tutoring help (off by default)
+
+Results from the checks (`<ts-readiness-checker>`, `<ts-grade-check>`, `<ts-support-checker>`) and the parent reports
+include a "Next steps for parents" section: what the gaps mean and free practice links. If you add
+`tutoring-help="on"` (widgets) or `tutoringHelp: { enabled: true }` (packages), the result also shows one clearly
+labelled, `nofollow` link: "Book a free 45-minute assessment with a TaleemSquare teacher". It is **off unless you turn it on**,
+it never carries anything about the child, and it only links to pages listed in
+[`VERIFIED_PATHS`](packages/assessment/src/next-steps.ts). See [docs/embedding.md](docs/embedding.md#tutoring-help-optional).
 
 ## How accuracy is tested
 
@@ -142,6 +186,7 @@ Details: [docs/accuracy-testing.md](docs/accuracy-testing.md). Found a wrong ans
 - No names, emails or other personal data are asked for. Reports say "Your child" unless you choose a label.
 - Only `<ts-multiplication-practice>` stores anything: practice counts in the browser's `localStorage`, with a button to clear them.
 - The optional attribution link carries only campaign tags (`utm_source=widget`), never data about the user.
+- The optional tutoring link is off by default, is labelled as coming from TaleemSquare, and carries only campaign tags.
 
 See [docs/privacy.md](docs/privacy.md). These tools have not had a legal review for COPPA, GDPR-K or similar laws; if you
 deploy them for children, check your own obligations.
@@ -157,7 +202,7 @@ deploy them for children, check your own obligations.
 
 ```bash
 pnpm install
-pnpm test          # 175 tests
+pnpm test          # 244 tests
 pnpm typecheck
 pnpm lint
 pnpm build

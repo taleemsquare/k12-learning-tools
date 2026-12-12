@@ -59,7 +59,7 @@ export abstract class QuizElement extends TsElement {
     return "";
   }
 
-  protected seed(): number {
+  protected seedValue(): number {
     const s = this.getAttribute("seed");
     if (s) return seedFromString(s);
     const buf = new Uint32Array(1);
@@ -71,7 +71,7 @@ export abstract class QuizElement extends TsElement {
     const count = this.intAttr("count", 10, 1, 50);
     const difficulty = this.intAttr("difficulty", 2, 1, 3) as Difficulty;
     try {
-      this.questions = this.build(this.seed(), count, difficulty);
+      this.questions = this.build(this.seedValue(), count, difficulty);
     } catch (err) {
       this.paint(
         html`<section class="card"><h2>${this.headingText()}</h2><p class="error" role="alert">${err instanceof Error ? err.message : "This practice could not start."}</p>${this.footer()}</section>`,
@@ -124,15 +124,15 @@ export abstract class QuizElement extends TsElement {
       if (this.answered) return this.next();
       const value =
         q.kind === "choice" ? picked : ((this.$("#qa") as HTMLInputElement | null)?.value ?? "");
-      this.grade(q, value, false);
+      this.gradeAnswer(q, value, false);
     });
     (this.$(".skip") as HTMLButtonElement).addEventListener("click", () =>
-      this.answered ? this.next() : this.grade(q, "", true),
+      this.answered ? this.next() : this.gradeAnswer(q, "", true),
     );
     (this.$("#qa") as HTMLInputElement | null)?.focus({ preventScroll: true });
   }
 
-  protected grade(q: Question, value: string, revealed: boolean): void {
+  protected gradeAnswer(q: Question, value: string, revealed: boolean): void {
     const fb = this.$(".feedback") as HTMLElement;
     if (!revealed && !value.trim()) {
       fb.innerHTML = html`<span class="bad">Type or choose an answer first.</span>`.value;
@@ -246,7 +246,7 @@ export class AlgebraPractice extends MathPractice {
 /** <ts-daily-challenge grade="5"> One new question each day, the same for everyone on that date. */
 export class DailyChallenge extends MathPractice {
   static override widgetName = "daily-challenge";
-  protected override seed(): number {
+  protected override seedValue(): number {
     return seedFromString(`daily:${todayKey()}:${this.getAttribute("grade") ?? "4"}`);
   }
   protected override headingText(): string {
@@ -315,7 +315,7 @@ export class ReadingQuiz extends QuizElement {
     const list = passagesForGrade(this.intAttr("grade", 3, 0, 8));
     return (list[0] ?? PASSAGES[0])?.id as string;
   }
-  private variant(): EnglishVariant {
+  private spelling(): EnglishVariant {
     return this.getAttribute("variant") === "en-GB" ? "en-GB" : "en-US";
   }
   protected headingText(): string {
@@ -325,12 +325,12 @@ export class ReadingQuiz extends QuizElement {
     return "Read the text, then answer the questions. You can scroll back to the text at any time.";
   }
   protected override passageHtml(): string {
-    const text = passageText(getPassage(this.passageId()), this.variant());
+    const text = passageText(getPassage(this.passageId()), this.spelling());
     return html`<div class="passage" tabindex="0" aria-label="Reading passage">${text.split(/\n\n+/).map((p) => html`<p>${p}</p>`)}</div>`
       .value;
   }
   protected build(): Question[] {
-    return passageQuestions(getPassage(this.passageId()), this.variant());
+    return passageQuestions(getPassage(this.passageId()), this.spelling());
   }
 }
 

@@ -68,7 +68,7 @@ export class MatchGame extends TsElement {
   static override get observedAttributes(): string[] {
     return [...TsElement.observedAttributes, "set", "pairs"];
   }
-  private pairs: Pair[] = [];
+  private matchPairs: Pair[] = [];
   private left: string[] = [];
   private right: string[] = [];
   private picked: string | null = null;
@@ -79,14 +79,14 @@ export class MatchGame extends TsElement {
     const set = this.attr("set", "fractions");
     const count = this.intAttr("pairs", 6, 3, 10);
     const rng = createRandom(Date.now() >>> 0);
-    this.pairs =
+    this.matchPairs =
       set === "multiplication"
         ? multiplicationPairs(rng, count)
         : set === "synonyms" || set === "antonyms"
           ? wordPairs(rng, count, set)
           : fractionPairs(rng, count);
-    this.left = rng.shuffle(this.pairs.map((p) => p[0]));
-    this.right = rng.shuffle(this.pairs.map((p) => p[1]));
+    this.left = rng.shuffle(this.matchPairs.map((p) => p[0]));
+    this.right = rng.shuffle(this.matchPairs.map((p) => p[1]));
     this.picked = null;
     this.matched.clear();
     this.tries = 0;
@@ -105,12 +105,12 @@ export class MatchGame extends TsElement {
   }
 
   private draw(message = ""): void {
-    const done = this.matched.size === this.pairs.length;
+    const done = this.matched.size === this.matchPairs.length;
     const card = (v: string, side: "l" | "r") => {
       const isMatched =
         side === "l"
           ? this.matched.has(v)
-          : this.pairs.some((p) => p[1] === v && this.matched.has(p[0]));
+          : this.matchPairs.some((p) => p[1] === v && this.matched.has(p[0]));
       return html`<button type="button" class="tile ${isMatched ? "done" : ""}" data-side="${side}" data-v="${v}" aria-pressed="${this.picked === v && side === "l" ? "true" : "false"}" ${isMatched ? "disabled" : ""}>${v}</button>`;
     };
     this.paint(
@@ -134,7 +134,7 @@ export class MatchGame extends TsElement {
     }
     if (!this.picked) return this.draw("Pick a card on the left first.");
     this.tries++;
-    const pair = this.pairs.find((p) => p[0] === this.picked);
+    const pair = this.matchPairs.find((p) => p[0] === this.picked);
     if (pair && pair[1] === value) {
       this.matched.add(pair[0]);
       this.picked = null;

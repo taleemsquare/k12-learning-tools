@@ -17,6 +17,10 @@ const html = renderReportHtml(result, {
 const pdf = await renderReportPdf(result, { paper: "a4" });
 ```
 
+Add `parentNextSteps: true` (or `{ tutoringHelp: { enabled: true, utmSource: "my_site" } }`) for an optional, labelled
+"Next steps for parents" section: what the gaps mean, free practice links and, only if you enable it, one link to book a
+free 45-minute assessment with a TaleemSquare teacher. The tutoring link is off by default and never carries anything about the child.
+
 All text is escaped; non-https links are dropped. The report always includes the scoring rules and the
 "practice check, not a diagnosis" note.
 

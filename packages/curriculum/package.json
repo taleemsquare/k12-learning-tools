@@ -1,6 +1,6 @@
 {
   "name": "@taleemsquare/curriculum",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open K-12 Math and English topic map with prerequisites, Common Core codes, US/England/Canada/Australia/IB grade equivalence, official source links and a homeschool learning-plan generator (CSV and calendar export).",
   "keywords": [
     "curriculum",

@@ -17,6 +17,10 @@ export const workspaceAliases = [
     find: /^@taleemsquare\/report-generator\/pdf$/,
     replacement: file("report-generator", "pdf.ts"),
   },
+  {
+    find: /^@taleemsquare\/assessment\/next-steps$/,
+    replacement: file("assessment", "next-steps.ts"),
+  },
   ...[
     "math-engine",
     "worksheet-generator",
@@ -25,6 +29,8 @@ export const workspaceAliases = [
     "assessment",
     "report-generator",
     "widgets",
+    "react",
+    "mcp-server",
   ].map((name) => ({
     find: new RegExp(`^@taleemsquare/${name}$`),
     replacement: pkg(name),
