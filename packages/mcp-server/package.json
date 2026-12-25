@@ -52,7 +52,7 @@
     "build": "tsc -p tsconfig.build.json"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@taleemsquare/assessment": "workspace:^",
     "@taleemsquare/curriculum": "workspace:^",
     "@taleemsquare/english-tools": "workspace:^",
